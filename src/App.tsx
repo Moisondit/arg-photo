@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import SiteShell from './components/SiteShell';
 import GuestArchive from './components/GuestArchive';
+import ArchiveHome from './components/ArchiveHome';
 import {
   DEFAULT_PROGRESS,
   clearProgress,
   loadProgress,
   saveProgress,
   unlockArchive,
+  unlockMemories,
 } from './game/progress';
 
 export default function App() {
@@ -25,12 +27,14 @@ export default function App() {
     setProgress((current) => unlockArchive(current));
   }
 
+  function openMemories() {
+    setProgress((current) => unlockMemories(current));
+  }
+
   return (
     <SiteShell progress={progress} onReset={resetArchive}>
       {progress.archiveUnlocked ? (
-        <section className="connection-panel" aria-label="完整档案连接状态">
-          <p>完整档案已连接。正在读取自我记录。</p>
-        </section>
+        <ArchiveHome memoriesUnlocked={progress.memoriesUnlocked} onMemoriesUnlocked={openMemories} />
       ) : (
         <GuestArchive onArchiveUnlocked={openArchive} />
       )}

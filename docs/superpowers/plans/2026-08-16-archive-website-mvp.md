@@ -348,7 +348,7 @@ it('unlocks the archive only with archive_07 and FRAME07', async () => {
 - 修改：`src/App.tsx`
 - 修改：`src/styles.css`
 
-- [ ] **步骤 1：先编写会失败的记忆关卡测试**
+- [x] **步骤 1：先编写会失败的记忆关卡测试**
 
 编写测试，验证三段明确线索都可出现、`空白不是 错误` 会被拒绝，并且只有 `空白不是错误` 才会调用 `onMemoriesUnlocked`：
 
@@ -363,13 +363,13 @@ it('unlocks memories only when the three archive fragments are combined exactly'
 });
 ```
 
-- [ ] **步骤 2：运行测试，确认它们会失败**
+- [x] **步骤 2：运行测试，确认它们会失败**
 
 运行：`npm test -- src/components/MemoryLock.test.tsx`
 
 预期结果：因档案和记忆组件尚不存在而失败。
 
-- [ ] **步骤 3：实现三种不同的站内线索**
+- [x] **步骤 3：实现三种不同的站内线索**
 
 `ArchiveHome` 渲染虚构日常动态、历史粉丝留言和技术交流群记录。必须原样包含主角的三项身份事实：他称其为 `缺损`，从不直接处理原始文件，以及他因童年家庭录像受损而学习修复。
 
@@ -385,7 +385,7 @@ const MEMORY_FRAGMENTS = ['空白', '不是', '错误'] as const;
 
 在其下提供 `记忆口令` 输入框和 `校验记忆口令` 按钮。不得强制玩家完成界面演示后才接受口令：口令才是关卡，演示只是提供公平的推理线索。校验成功时调用 `onMemoriesUnlocked`；失败时显示 `档案拒绝此口令。`。
 
-- [ ] **步骤 4：验证口令关卡**
+- [x] **步骤 4：验证口令关卡**
 
 运行：`npm test -- src/components/MemoryLock.test.tsx`
 

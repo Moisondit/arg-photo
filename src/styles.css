@@ -45,7 +45,11 @@ input:focus-visible {
 .guest-archive,
 .guest-tools,
 .login-panel form,
-.chat-form {
+.chat-form,
+.archive-home,
+.memory-lock,
+.memory-clues,
+.memory-password-form {
   display: grid;
   gap: 16px;
 }
@@ -112,7 +116,12 @@ h2 {
 .guest-introduction,
 .chat-panel,
 .login-panel,
-.connection-panel {
+.connection-panel,
+.archive-summary,
+.archive-records > section,
+.memory-unlocked,
+.memory-lock,
+.memory-clues > section {
   padding: 20px;
   border: 1px solid #464743;
   background: #20211f;
@@ -198,6 +207,50 @@ h2 {
   color: #e49b95;
 }
 
+.archive-home {
+  margin-top: 28px;
+}
+
+.archive-records,
+.memory-clues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.archive-records h3,
+.memory-clues h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+.memory-clues > section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.memory-clues p,
+.memory-lock > div > p {
+  margin: 0;
+}
+
+.memory-fragment {
+  color: #d2b76e;
+  font-weight: 600;
+}
+
+.memory-password-form {
+  max-width: 420px;
+}
+
+.memory-password-form input {
+  min-height: 38px;
+  padding: 0 10px;
+  color: inherit;
+  background: #151614;
+}
+
 @keyframes character-noise {
   0%, 45% { opacity: 1; }
   50%, 70% { color: transparent; text-shadow: 0 0 0 #c4c1b4; }
@@ -211,7 +264,9 @@ h2 {
   }
 
   .site-heading-row,
-  .guest-archive {
+  .guest-archive,
+  .archive-records,
+  .memory-clues {
     display: grid;
     grid-template-columns: 1fr;
   }
