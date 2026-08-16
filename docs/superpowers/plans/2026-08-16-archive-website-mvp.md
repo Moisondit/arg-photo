@@ -399,17 +399,17 @@ const MEMORY_FRAGMENTS = ['空白', '不是', '错误'] as const;
 - 修改：`src/game/content.ts`
 - 修改：`src/App.tsx`
 
-- [ ] **步骤 1：先编写会失败的终章关卡测试**
+- [x] **步骤 1：先编写会失败的终章关卡测试**
 
 测试以下行为：`memoriesUnlocked` 之前终章输入框不存在，之后出现；`KEEP FRAME 0` 会被拒绝；输入 `KEEP_FRAME_0` 时调用 `onFinalUnlocked`。
 
-- [ ] **步骤 2：运行测试，确认它们会失败**
+- [x] **步骤 2：运行测试，确认它们会失败**
 
 运行：`npm test -- src/components/FinalGate.test.tsx`
 
 预期结果：因 `FinalGate` 尚不存在而失败。
 
-- [ ] **步骤 3：实现终章关卡和 QQ 交接文本**
+- [x] **步骤 3：实现终章关卡和 QQ 交接文本**
 
 在已解锁档案中渲染这条记忆日志线索：
 
@@ -423,7 +423,7 @@ const MEMORY_FRAGMENTS = ['空白', '不是', '错误'] as const;
 
 输入有效时，`FinalGate` 调用 `onFinalUnlocked`；`App` 必须将此回调连接到 `unlockFinalGate`。在 `progress.finalGateUnlocked` 为真之前，不得渲染 `RouteChoice`。
 
-- [ ] **步骤 4：验证终章关卡行为**
+- [x] **步骤 4：验证终章关卡行为**
 
 运行：`npm test -- src/components/FinalGate.test.tsx`
 
@@ -438,7 +438,7 @@ const MEMORY_FRAGMENTS = ['空白', '不是', '错误'] as const;
 - 修改：`src/App.tsx`
 - 修改：`src/styles.css`
 
-- [ ] **步骤 1：先编写会失败的路线选择测试**
+- [x] **步骤 1：先编写会失败的路线选择测试**
 
 断言以下行为：
 
@@ -460,13 +460,13 @@ it('opens the completion route from the export card', async () => {
 });
 ```
 
-- [ ] **步骤 2：运行路线选择测试，确认它们会失败**
+- [x] **步骤 2：运行路线选择测试，确认它们会失败**
 
 运行：`npm test -- src/components/RouteChoice.test.tsx`
 
 预期结果：因 `RouteChoice` 尚不存在而失败。
 
-- [ ] **步骤 3：实现等权重选择卡和结局文本**
+- [x] **步骤 3：实现等权重选择卡和结局文本**
 
 `RouteChoice` 只能在终章关卡成功后出现。它先渲染虚构标题 `连接已恢复`，再用 CSS 透明度或文字替换动画交替显示主角和实体的语句。之后只渲染两张尺寸完全相同的 `<article>` 卡片；两者都不能获得红绿配色提示、更大的尺寸、默认焦点或“推荐”标签。
 
@@ -481,7 +481,7 @@ it('opens the completion route from the export card', async () => {
 
 `Ending` 必须分别渲染 `reset` 与 `complete` 的结局区域，并使用已确认的结局事实：复位保留缺损、主角存活、事件的虚构记录消失；补全使实体完全成形并替换虚构数字痕迹。两个结局都要以明确安全提示收尾：真实玩家不会失去记忆、账号或文件。
 
-- [ ] **步骤 4：验证选择和结局行为**
+- [x] **步骤 4：验证选择和结局行为**
 
 运行：`npm test -- src/components/RouteChoice.test.tsx src/game/progress.test.ts`
 

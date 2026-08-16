@@ -1,11 +1,19 @@
 import MemoryLock from './MemoryLock';
+import FinalGate from './FinalGate';
 
 interface ArchiveHomeProps {
   memoriesUnlocked: boolean;
+  finalGateUnlocked: boolean;
   onMemoriesUnlocked: () => void;
+  onFinalUnlocked: () => void;
 }
 
-export default function ArchiveHome({ memoriesUnlocked, onMemoriesUnlocked }: ArchiveHomeProps) {
+export default function ArchiveHome({
+  memoriesUnlocked,
+  finalGateUnlocked,
+  onMemoriesUnlocked,
+  onFinalUnlocked,
+}: ArchiveHomeProps) {
   return (
     <section className="archive-home" aria-label="完整档案">
       <div className="archive-summary">
@@ -30,11 +38,14 @@ export default function ArchiveHome({ memoriesUnlocked, onMemoriesUnlocked }: Ar
       </div>
 
       {memoriesUnlocked ? (
-        <section className="memory-unlocked" aria-label="已解锁记忆">
-          <p className="section-label">记忆档案 / 已解锁</p>
-          <h2>不要修复它。</h2>
-          <p>每导出一次，画面里就会多一个人。</p>
-        </section>
+        <>
+          <section className="memory-unlocked" aria-label="已解锁记忆">
+            <p className="section-label">记忆档案 / 已解锁</p>
+            <h2>不要修复它。</h2>
+            <p>每导出一次，画面里就会多一个人。</p>
+          </section>
+          {finalGateUnlocked ? null : <FinalGate memoriesUnlocked onFinalUnlocked={onFinalUnlocked} />}
+        </>
       ) : (
         <MemoryLock onMemoriesUnlocked={onMemoriesUnlocked} />
       )}

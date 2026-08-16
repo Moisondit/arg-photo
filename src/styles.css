@@ -251,6 +251,71 @@ h2 {
   background: #151614;
 }
 
+.final-gate,
+.route-choice,
+.ending {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 20px;
+  border: 1px solid #464743;
+  background: #20211f;
+}
+
+.final-gate p,
+.route-choice > p,
+.ending > p {
+  margin: 0;
+}
+
+.final-gate form {
+  display: grid;
+  max-width: 420px;
+  gap: 8px;
+}
+
+.final-gate input {
+  min-height: 38px;
+  padding: 0 10px;
+  color: inherit;
+  background: #151614;
+}
+
+.qq-handoff,
+.safety-note {
+  color: #b5b3a8;
+}
+
+.route-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.route-card {
+  display: grid;
+  min-height: 178px;
+  align-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #76756d;
+  background: #181916;
+}
+
+.route-card p {
+  margin: 0;
+}
+
+.route-card button,
+.return-button,
+.final-gate button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: #e9e7de;
+  border-color: #aaa99f;
+  background: transparent;
+}
+
 @keyframes character-noise {
   0%, 45% { opacity: 1; }
   50%, 70% { color: transparent; text-shadow: 0 0 0 #c4c1b4; }
@@ -266,7 +331,8 @@ h2 {
   .site-heading-row,
   .guest-archive,
   .archive-records,
-  .memory-clues {
+  .memory-clues,
+  .route-cards {
     display: grid;
     grid-template-columns: 1fr;
   }
