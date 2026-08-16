@@ -57,7 +57,7 @@
 - 新建：`src/test/setup.ts`
 - 修改：`docs/arg-network-horror-brief.md`
 
-- [ ] **步骤 1：将早期简介标记为已过时**
+- [x] **步骤 1：将早期简介标记为已过时**
 
 在标题下紧接着加入下方提示，避免任何人继续按已经废弃的真实私信流程制作：
 
@@ -65,7 +65,7 @@
 > **Status:** Historical brainstorming reference only. The canonical, approved design is [2026-08-16-network-horror-arg-design.md](superpowers/specs/2026-08-16-network-horror-arg-design.md). In particular, do not require real social-media direct messages; the final choice occurs inside the website after `KEEP_FRAME_0`.
 ```
 
-- [ ] **步骤 2：创建包清单和测试工具配置**
+- [x] **步骤 2：创建包清单和测试工具配置**
 
 按下方脚本与开发依赖创建 `package.json`。版本范围应与开发机当前使用的 Node LTS 兼容。
 
@@ -141,7 +141,7 @@ export default defineConfig({
 import '@testing-library/jest-dom/vitest';
 ```
 
-- [ ] **步骤 3：加入最小可启动应用**
+- [x] **步骤 3：加入最小可启动应用**
 
 在 `src/main.tsx` 中以 `React.StrictMode` 渲染 `<App />`；`src/App.tsx` 先从这个可见占位内容开始：
 
@@ -153,7 +153,7 @@ export default function App() {
 
 在 `index.html` 中设置中文 `lang="zh-CN"` 属性，并从 `main.tsx` 引入 `./styles.css`。
 
-- [ ] **步骤 4：安装依赖并验证基础构建**
+- [x] **步骤 4：安装依赖并验证基础构建**
 
 运行：
 
@@ -172,7 +172,7 @@ npm test
 - 新建：`src/game/progress.ts`
 - 新建：`src/game/progress.test.ts`
 
-- [ ] **步骤 1：先编写会失败的规则测试**
+- [x] **步骤 1：先编写会失败的规则测试**
 
 在 `src/game/progress.test.ts` 中加入这些核心断言：
 
@@ -209,7 +209,8 @@ describe('archive progress rules', () => {
   });
 
   it('locks the selected ending route once chosen', () => {
-    const selected = chooseRoute(DEFAULT_PROGRESS, 'reset');
+    const ready = unlockFinalGate(unlockMemories(unlockArchive(DEFAULT_PROGRESS)));
+    const selected = chooseRoute(ready, 'reset');
     expect(selected.route).toBe('reset');
     expect(chooseRoute(selected, 'complete').route).toBe('reset');
   });
@@ -221,13 +222,13 @@ describe('archive progress rules', () => {
 });
 ```
 
-- [ ] **步骤 2：运行测试，确认它会失败**
+- [x] **步骤 2：运行测试，确认它会失败**
 
 运行：`npm test -- src/game/progress.test.ts`
 
 预期结果：因 `src/game/progress.ts` 尚不存在而失败。
 
-- [ ] **步骤 3：实现共享类型和规则函数**
+- [x] **步骤 3：实现共享类型和规则函数**
 
 在 `src/game/types.ts` 中定义这些确切类型：
 
@@ -244,7 +245,7 @@ export interface Progress {
 
 在 `src/game/progress.ts` 中定义 `DEFAULT_PROGRESS`、用于精确匹配 `archive_07` / `FRAME07`、`空白不是错误` 和 `KEEP_FRAME_0` 的校验函数，以及 `unlockArchive`、`unlockMemories`、`unlockFinalGate`、`canOpenFinalGate` 和 `chooseRoute`。`unlockMemories` 必须保留 `archiveUnlocked: true`。只有当 `canOpenFinalGate(progress)` 为真时，`unlockFinalGate` 才能将 `finalGateUnlocked` 设为真。`validateFinalTrigger` 必须调用 `canOpenFinalGate`；当 `route` 已非空或 `finalGateUnlocked` 为假时，`chooseRoute` 必须原样返回进度。
 
-- [ ] **步骤 4：验证规则测试通过**
+- [x] **步骤 4：验证规则测试通过**
 
 运行：`npm test -- src/game/progress.test.ts`
 
@@ -469,7 +470,7 @@ it('opens the completion route from the export card', async () => {
 
 `RouteChoice` 只能在终章关卡成功后出现。它先渲染虚构标题 `连接已恢复`，再用 CSS 透明度或文字替换动画交替显示主角和实体的语句。之后只渲染两张尺寸完全相同的 `<article>` 卡片；两者都不能获得红绿配色提示、更大的尺寸、默认焦点或“推荐”标签。
 
-The card text and buttons must be exact:
+卡片文字和按钮必须完全一致：
 
 | 卡片来源 | 文本 | 按钮 | 路线 |
 | --- | --- | --- | --- |

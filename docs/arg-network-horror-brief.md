@@ -1,5 +1,7 @@
 # 网络异常 ARG 项目设定
 
+> **状态：** 此文件仅保留早期头脑风暴记录。已确认的正式设定见 [2026-08-16-network-horror-arg-design.md](superpowers/specs/2026-08-16-network-horror-arg-design.md)。尤其注意：不要求玩家私信任何真实社交账号；输入 `KEEP_FRAME_0` 后的最终选择发生在网站内。
+
 ## 项目定位
 
 - 类型：克苏鲁感 / 超自然网络恐怖 ARG
