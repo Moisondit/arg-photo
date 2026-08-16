@@ -259,17 +259,17 @@ export interface Progress {
 - 修改：`src/App.tsx`
 - 新建：`src/components/SiteShell.test.tsx`
 
-- [ ] **步骤 1：先编写会失败的外壳和持久化测试**
+- [x] **步骤 1：先编写会失败的外壳和持久化测试**
 
 测试以下行为：当 `localStorage` 中没有值或值格式损坏时，`loadProgress()` 返回 `DEFAULT_PROGRESS`；`saveProgress(progress)` 能完整读写有效的 `Progress`。接着渲染 `<App />`，确认出现标题 `留白修复所 / 修复档案`，并确认已有已解锁状态时，重置按钮可恢复到游客状态。
 
-- [ ] **步骤 2：运行测试，确认它们会失败**
+- [x] **步骤 2：运行测试，确认它们会失败**
 
 运行：`npm test -- src/components/SiteShell.test.tsx src/game/progress.test.ts`
 
 预期结果：因持久化函数和外壳尚不存在而失败。
 
-- [ ] **步骤 3：实现本地存储和稳定导航**
+- [x] **步骤 3：实现本地存储和稳定导航**
 
 在 `progress.ts` 中加入 `loadProgress`、`saveProgress` 和 `clearProgress`，只使用 `blank-frame-archive-progress` 这一个键。必须防御性地解析存储 JSON：除非四个字段都具有期望的布尔值、字符串或 `null` 类型，否则返回 `DEFAULT_PROGRESS`。
 
@@ -282,7 +282,7 @@ const openFinalChoice = () => setProgress((current) => unlockFinalGate(current))
 const selectRoute = (route: Route) => setProgress((current) => chooseRoute(current, route));
 ```
 
-- [ ] **步骤 4：验证持久化和外壳行为**
+- [x] **步骤 4：验证持久化和外壳行为**
 
 运行：`npm test -- src/components/SiteShell.test.tsx src/game/progress.test.ts`
 

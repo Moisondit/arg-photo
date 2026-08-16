@@ -1,5 +1,7 @@
 import type { Progress, Route } from './types';
 
+const STORAGE_KEY = 'blank-frame-archive-progress';
+
 export const DEFAULT_PROGRESS: Progress = {
   archiveUnlocked: false,
   memoriesUnlocked: false,
@@ -49,4 +51,43 @@ export function chooseRoute(progress: Progress, route: Route): Progress {
   }
 
   return { ...progress, route };
+}
+
+function isProgress(value: unknown): value is Progress {
+  if (typeof value !== 'object' || value === null) {
+    return false;
+  }
+
+  const candidate = value as Record<string, unknown>;
+  const routeIsValid = candidate.route === null || candidate.route === 'reset' || candidate.route === 'complete';
+
+  return (
+    typeof candidate.archiveUnlocked === 'boolean' &&
+    typeof candidate.memoriesUnlocked === 'boolean' &&
+    typeof candidate.finalGateUnlocked === 'boolean' &&
+    routeIsValid
+  );
+}
+
+export function loadProgress(): Progress {
+  const stored = localStorage.getItem(STORAGE_KEY);
+
+  if (stored === null) {
+    return DEFAULT_PROGRESS;
+  }
+
+  try {
+    const parsed: unknown = JSON.parse(stored);
+    return isProgress(parsed) ? parsed : DEFAULT_PROGRESS;
+  } catch {
+    return DEFAULT_PROGRESS;
+  }
+}
+
+export function saveProgress(progress: Progress): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+export function clearProgress(): void {
+  localStorage.removeItem(STORAGE_KEY);
 }
