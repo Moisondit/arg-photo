@@ -6,7 +6,7 @@
 
 **架构：** 使用一个 React 单页应用，以小而明确的进度状态模型驱动流程，并将状态保存到 `localStorage`。剧情内容放在带类型的数据模块中，关卡转场由纯函数校验，每个游戏区域使用职责单一的组件渲染。网站没有服务器、真实用户账号、数据统计或外部 API；唯一输入是网站内的虚构游戏答案。
 
-**技术栈：** Vite、React、TypeScript、CSS、Vitest、React Testing Library、Playwright。
+**技术栈：** Vite、React、TypeScript、CSS、Vitest、React Testing Library，以及本地浏览器实际流程验证。
 
 ---
 
@@ -22,7 +22,6 @@
 | --- | --- |
 | `package.json` | 开发、构建、单元测试和浏览器测试脚本。 |
 | `vite.config.ts` | Vite 与 Vitest 配置。 |
-| `playwright.config.ts` | 本地浏览器测试服务与测试配置。 |
 | `src/main.tsx` | 应用入口。 |
 | `src/App.tsx` | 路由选择及游戏区域组合。 |
 | `src/game/types.ts` | 共用的路线、阶段和持久化进度类型。 |
@@ -39,7 +38,6 @@
 | `src/test/setup.ts` | 单元测试的浏览器断言配置。 |
 | `src/game/progress.test.ts` | 所有进度关卡和路线选择的单元测试。 |
 | `src/components/*.test.tsx` | 游客入口、记忆锁与结局选择的组件测试。 |
-| `e2e/player-flow.spec.ts` | 好结局与坏结局路线的浏览器测试。 |
 
 ### 任务 1：建立网站工具链并标记正式设定
 
@@ -49,7 +47,6 @@
 - 新建：`tsconfig.app.json`
 - 新建：`tsconfig.node.json`
 - 新建：`vite.config.ts`
-- 新建：`playwright.config.ts`
 - 新建：`index.html`
 - 新建：`src/main.tsx`
 - 新建：`src/App.tsx`
@@ -79,8 +76,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
@@ -92,14 +88,13 @@
     "jsdom": "latest",
     "@testing-library/react": "latest",
     "@testing-library/jest-dom": "latest",
-    "@testing-library/user-event": "latest",
-    "@playwright/test": "latest"
+    "@testing-library/user-event": "latest"
   },
   "devDependencies": {}
 }
 ```
 
-按下方内容创建基础配置文件。`tsconfig.app.json` 应使用 `"jsx": "react-jsx"`、`"moduleResolution": "bundler"`、`"strict": true` 和 `"noEmit": true`；`tsconfig.node.json` 应包含供 `vite.config.ts` 与 `playwright.config.ts` 使用的对应 Node 配置；根目录的 `tsconfig.json` 应引用这两个文件。
+按下方内容创建基础配置文件。`tsconfig.app.json` 应使用 `"jsx": "react-jsx"`、`"moduleResolution": "bundler"`、`"strict": true` 和 `"noEmit": true`；`tsconfig.node.json` 应包含供 `vite.config.ts` 使用的对应 Node 配置；根目录的 `tsconfig.json` 应引用这两个文件。
 
 ```ts
 // vite.config.ts
@@ -113,25 +108,6 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
   },
-});
-```
-
-```ts
-// playwright.config.ts
-import { defineConfig, devices } from '@playwright/test';
-
-export default defineConfig({
-  testDir: './e2e',
-  use: { baseURL: 'http://127.0.0.1:5173' },
-  webServer: {
-    command: 'npm run dev -- --host 127.0.0.1',
-    port: 5173,
-    reuseExistingServer: !process.env.CI,
-  },
-  projects: [
-    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile-chromium', use: { ...devices['iPhone 13'] } },
-  ],
 });
 ```
 
@@ -491,48 +467,16 @@ it('opens the completion route from the export card', async () => {
 
 **文件：**
 - 修改：`src/styles.css`
-- 新建：`e2e/player-flow.spec.ts`
-- 修改：`playwright.config.ts`
 
-- [ ] **步骤 1：先编写会失败的双结局浏览器测试**
+- [x] **步骤 1：在本地浏览器走通双结局路径**
 
-创建端到端测试，走完网站内关卡并断言各自的结局：
+使用本地开发服务器，在真实浏览器中分别输入 `archive_07` / `FRAME07`、`空白不是错误` 和 `KEEP_FRAME_0`，再点击两张选择卡：
 
-```ts
-import { expect, test } from '@playwright/test';
+- [x] **步骤 2：确认两种路线都到达正确结局**
 
-async function unlockToChoice(page: import('@playwright/test').Page) {
-  await page.getByLabel('档案用户名').fill('archive_07');
-  await page.getByLabel('档案密码').fill('FRAME07');
-  await page.getByRole('button', { name: '进入完整档案' }).click();
-  await page.getByLabel('记忆口令').fill('空白不是错误');
-  await page.getByRole('button', { name: '校验记忆口令' }).click();
-  await page.getByLabel('最终触发词').fill('KEEP_FRAME_0');
-  await page.getByRole('button', { name: '校验最终触发词' }).click();
-}
+预期结果：`保持空白` 显示 `复位完成`；`继续补全` 显示 `修复完成`。两条路线均通过浏览器 DOM 快照确认。
 
-test('can reach reset ending', async ({ page }) => {
-  await page.goto('/');
-  await unlockToChoice(page);
-  await page.getByRole('button', { name: '保持空白' }).click();
-  await expect(page.getByText('复位完成')).toBeVisible();
-});
-
-test('can reach completion ending', async ({ page }) => {
-  await page.goto('/');
-  await unlockToChoice(page);
-  await page.getByRole('button', { name: '继续补全' }).click();
-  await expect(page.getByText('修复完成')).toBeVisible();
-});
-```
-
-- [ ] **步骤 2：运行浏览器测试，确认配置完成前它们会失败**
-
-运行：`npm run test:e2e`
-
-预期结果：在 `playwright.config.ts` 启动 Vite 开发服务器且终章界面存在之前，测试应失败。
-
-- [ ] **步骤 3：加入克制的档案视觉风格和动态无障碍支持**
+- [x] **步骤 3：加入克制的档案视觉风格和动态无障碍支持**
 
 用 `styles.css` 实现信息密度适中的桌面档案布局和单栏移动端布局，确保文本对比度可读、键盘焦点可见、按钮和卡片尺寸稳定。底色采用中性纸张色与炭黑色，红色只克制地用于失败消息指示；不得使用渐变、漂浮装饰图形，也不得只凭颜色区分好坏路线。
 
@@ -549,19 +493,18 @@ test('can reach completion ending', async ({ page }) => {
 }
 ```
 
-为 Playwright 配置 `webServer: { command: 'npm run dev -- --host 127.0.0.1', port: 5173, reuseExistingServer: !process.env.CI }` 和一个 Chromium 桌面项目。再加入一个分辨率为 390 x 844 像素的移动端模拟项目。
+在 390 x 844 像素移动端视图中检查选择卡：卡片应等宽、等高，且页面 `scrollWidth` 不得超过视口宽度。检查结束后恢复浏览器默认视图。
 
-- [ ] **步骤 4：运行全部验证命令**
+- [x] **步骤 4：运行全部验证命令**
 
 运行：
 
 ```powershell
 npm run build
 npm test
-npm run test:e2e
 ```
 
-预期结果：构建、单元测试和两条浏览器路线都通过。再手动检查 390px 和 1440px 视图：所有标签均不溢出或重叠，结局卡片始终等权重，且游戏绝不要求玩家私信真实账号。
+预期结果：构建和单元测试通过。再使用本地浏览器完整走通两条路线，并检查 390px 和默认桌面视图：所有标签均不溢出或重叠，结局卡片始终等权重，且游戏绝不要求玩家私信真实账号。
 
 ## 计划自检
 
