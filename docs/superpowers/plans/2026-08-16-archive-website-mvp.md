@@ -297,7 +297,7 @@ const selectRoute = (route: Route) => setProgress((current) => chooseRoute(curre
 - 修改：`src/App.tsx`
 - 修改：`src/styles.css`
 
-- [ ] **步骤 1：先编写会失败的游客流程测试**
+- [x] **步骤 1：先编写会失败的游客流程测试**
 
 用 React Testing Library 和 `user-event` 覆盖这些交互：
 
@@ -321,19 +321,19 @@ it('unlocks the archive only with archive_07 and FRAME07', async () => {
 });
 ```
 
-- [ ] **步骤 2：运行游客流程测试，确认它们会失败**
+- [x] **步骤 2：运行游客流程测试，确认它们会失败**
 
 运行：`npm test -- src/components/GuestArchive.test.tsx`
 
 预期结果：因 `GuestArchive` 尚不存在而失败。
 
-- [ ] **步骤 3：实现固定游客内容和安全的模拟聊天**
+- [x] **步骤 3：实现固定游客内容和安全的模拟聊天**
 
 在 `content.ts` 中放入能拼出 `LEAVEITBLANK` 的公开文件名标记、触发词 `不要导出原片`、回复 `UVZBSEkwNw==`，以及至少八条预先写好的、无敏感信息的噪声或警告回复。正常回复从该列表用 `Math.random()` 随机抽取；不得调用 AI 服务、外部 API，也不得向任何地方发送消息。
 
 按日期顺序渲染源文件标记、站内聊天表单和虚构登录表单。输入完全匹配的触发词时显示编码线索，否则追加一条预写回复。对玩家最新发出的消息，使用仅 CSS 的 `@keyframes` 效果，将可见字符表现成块状噪点。该效果只能是装饰性的：文本仍须可在 DOM 中访问，且答案本身不可被改变。
 
-- [ ] **步骤 4：验证游客区域行为**
+- [x] **步骤 4：验证游客区域行为**
 
 运行：`npm test -- src/components/GuestArchive.test.tsx`
 

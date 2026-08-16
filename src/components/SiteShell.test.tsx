@@ -52,4 +52,16 @@ describe('档案站外壳与本地进度', () => {
     expect(screen.getByRole('status')).toHaveTextContent('公开档案');
     expect(loadProgress()).toEqual(DEFAULT_PROGRESS);
   });
+
+  it('在应用内验证档案凭据后进入完整档案阶段', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(screen.getByLabelText('档案用户名'), 'archive_07');
+    await user.type(screen.getByLabelText('档案密码'), 'FRAME07');
+    await user.click(screen.getByRole('button', { name: '进入完整档案' }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('完整档案');
+    expect(loadProgress().archiveUnlocked).toBe(true);
+  });
 });

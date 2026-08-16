@@ -10,9 +10,213 @@
 
 body {
   margin: 0;
+  min-width: 320px;
 }
 
 button,
 input {
   font: inherit;
+}
+
+button,
+input {
+  border: 1px solid #aaa99f;
+  border-radius: 2px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #d2b76e;
+  outline-offset: 2px;
+}
+
+.site-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 64px;
+}
+
+.site-header,
+.archive-nav,
+.guest-archive,
+.guest-tools,
+.login-panel form,
+.chat-form {
+  display: grid;
+  gap: 16px;
+}
+
+.site-heading-row,
+.archive-nav,
+.form-row,
+.panel-heading {
+  display: flex;
+  align-items: center;
+}
+
+.site-heading-row,
+.panel-heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-kicker,
+.section-label,
+.phase-label,
+.archive-nav,
+.panel-heading {
+  margin: 0;
+  color: #b5b3a8;
+  font-size: 0.8rem;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.45rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.reset-button,
+.login-panel button,
+.chat-form button {
+  min-height: 38px;
+  padding: 0 14px;
+  color: #171817;
+  background: #e9e7de;
+}
+
+.archive-nav {
+  padding: 12px 0;
+  border-top: 1px solid #464743;
+  border-bottom: 1px solid #464743;
+}
+
+.guest-archive {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  align-items: start;
+  margin-top: 28px;
+}
+
+.guest-introduction,
+.chat-panel,
+.login-panel,
+.connection-panel {
+  padding: 20px;
+  border: 1px solid #464743;
+  background: #20211f;
+}
+
+.guest-introduction > p,
+.login-panel > p,
+.login-panel form > label {
+  margin: 0;
+}
+
+.source-file-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.source-file-list li {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #363733;
+  font-size: 0.85rem;
+}
+
+.source-file-list time {
+  color: #a9a79d;
+  white-space: nowrap;
+}
+
+.source-file-list code {
+  overflow-wrap: anywhere;
+}
+
+.chat-log {
+  display: grid;
+  gap: 8px;
+  min-height: 176px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid #363733;
+  background: #151614;
+}
+
+.chat-message {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.chat-message-player {
+  color: #d2b76e;
+}
+
+.corrupting-message {
+  animation: character-noise 1.4s steps(2, end) 1;
+}
+
+.form-row {
+  gap: 8px;
+}
+
+.form-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-form label,
+.login-panel label {
+  font-size: 0.85rem;
+}
+
+.login-panel input {
+  min-height: 38px;
+  padding: 0 10px;
+  color: inherit;
+  background: #151614;
+}
+
+.form-error {
+  margin: 0;
+  color: #e49b95;
+}
+
+@keyframes character-noise {
+  0%, 45% { opacity: 1; }
+  50%, 70% { color: transparent; text-shadow: 0 0 0 #c4c1b4; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 720px) {
+  .site-shell {
+    width: min(100% - 24px, 1120px);
+    padding-top: 20px;
+  }
+
+  .site-heading-row,
+  .guest-archive {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .reset-button {
+    width: 100%;
+  }
 }
